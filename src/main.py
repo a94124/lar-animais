@@ -1,5 +1,5 @@
 import services
-
+import ui
 
 def menu():
     while True:
@@ -8,12 +8,16 @@ def menu():
         print("3. Atualizar animal\n4. Apagar animal\n0. Sair")
         op = input("Opção: ").strip()
         if op == "1":
-            a = services.registar(input("Nome: "), input("Espécie: "),
-                                  input("Raça: "), int(input("Idade: ")))
-            print(f"Registado com id {a.id}.")
+            try:
+                a = services.registar(
+                    input("Nome: "), input("Espécie: "),
+                    input("Raça: "), input("Idade: ")
+                )
+                print(f"Registado com id {a.id}.")
+            except ValueError as erro:
+                print(f"Erro: {erro}")
         elif op == "2":
-            for a in services.listar():
-                print(a)
+            ui.mostrar_tabela(services.listar())
         elif op == "3":
             campos = {"1": "nome", "2": "especie", "3": "raca",
                       "4": "idade", "5": "estado_saude"}
