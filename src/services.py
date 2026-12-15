@@ -16,17 +16,38 @@ def listar() -> list[dict]:
     """Devolve todos os animais."""
     return storage.carregar()
 
+CAMPOS_EDITAVEIS = ("nome", "especie", "raca", "idade", "estado_saude")
+def atualizar(id_animal, campo, valor) -> bool:
+    """Atualiza um campo de um animal.
 
-def atualizar(id_animal, **campos) -> bool:
-    """Atualiza campos de um animal. Devolve False se não existir."""
+    Returns:
+        True se atualizou, False se o animal não existir.
+
+    Raises:
+        ValueError: se o campo não for editável ou o valor for inválido.
+    """
+    if campo not in CAMPOS_EDITAVEIS:
+        raise ValueError(f"Campo inválido: {campo}")
+
+    if campo == "idade":
+        try:
+            valor = int(valor)
+        except (TypeError, ValueError):
+            raise ValueError("A idade tem de ser um número inteiro.")
+        if valor < 0:
+            raise ValueError("A idade não pode ser negativa.")
+    else:
+        valor = str(valor).strip()
+        if not valor:
+            raise ValueError("O valor não pode estar vazio.")
+
     animais = storage.carregar()
     for a in animais:
         if a["id"] == id_animal:
-            a.update(campos)
+            a[campo] = valor
             storage.guardar(animais)
             return True
     return False
-
 
 def apagar(id_animal) -> bool:
     """Remove um animal pelo id."""

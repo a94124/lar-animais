@@ -15,12 +15,30 @@ def menu():
             for a in services.listar():
                 print(a)
         elif op == "3":
-            ok = services.atualizar(int(input("Id: ")),
-                                    estado_saude=input("Novo estado de saúde: "))
-            print("Atualizado." if ok else "Animal não encontrado.")
+            campos = {"1": "nome", "2": "especie", "3": "raca",
+                      "4": "idade", "5": "estado_saude"}
+            try:
+                id_animal = int(input("Id do animal: "))
+                print("1. Nome  2. Espécie  3. Raça  4. Idade  5. Estado de saúde")
+                campo = campos.get(input("Campo a alterar: ").strip())
+                if campo is None:
+                    print("Opção inválida.")
+                    continue
+                ok = services.atualizar(id_animal, campo, input("Novo valor: "))
+                print("Atualizado." if ok else "Animal não encontrado.")
+            except ValueError as erro:
+                print(f"Erro: {erro}")
         elif op == "4":
-            ok = services.apagar(int(input("Id: ")))
-            print("Apagado." if ok else "Animal não encontrado.")
+            try:
+                id_animal = int(input("Id do animal a apagar: "))
+            except ValueError:
+                print("Erro: o id tem de ser um número.")
+                continue
+            if input("Tem a certeza? (s/n): ").strip().lower() == "s":
+                ok = services.apagar(id_animal)
+                print("Apagado." if ok else "Animal não encontrado.")
+            else:
+                print("Operação cancelada.")
         elif op == "0":
             break
 
