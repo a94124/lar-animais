@@ -1,5 +1,5 @@
 from dataclasses import dataclass, asdict
-
+"""Modelos de dados do lar de animais."""
 
 @dataclass
 class Animal:

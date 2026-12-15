@@ -1,6 +1,6 @@
 from models import Animal
 import storage
-
+"""Lógica de negócio: registar, listar, atualizar e apagar animais."""
 
 def registar(nome, especie, raca, idade) -> Animal:
     """Cria e guarda um novo animal, validando os dados.
