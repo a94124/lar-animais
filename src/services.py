@@ -3,7 +3,21 @@ import storage
 
 
 def registar(nome, especie, raca, idade) -> Animal:
-    """Cria e guarda um novo animal."""
+    """Cria e guarda um novo animal, validando os dados.
+
+    Raises:
+        ValueError: se algum campo estiver vazio ou a idade for inválida.
+    """
+    nome, especie, raca = nome.strip(), especie.strip(), raca.strip()
+    if not nome or not especie or not raca:
+        raise ValueError("Nome, espécie e raça não podem estar vazios.")
+    try:
+        idade = int(idade)
+    except (TypeError, ValueError):
+        raise ValueError("A idade tem de ser um número inteiro.")
+    if idade < 0:
+        raise ValueError("A idade não pode ser negativa.")
+
     animais = storage.carregar()
     novo_id = max((a["id"] for a in animais), default=0) + 1
     animal = Animal(novo_id, nome, especie, raca, idade)
