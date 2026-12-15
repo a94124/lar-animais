@@ -1,7 +1,8 @@
 import services
 import ui
-
+"""Menu principal da aplicação de consola."""
 def menu():
+    """Mostra o menu principal e executa a opção escolhida até o utilizador sair."""
     while True:
         print("\n=== LAR DE ANIMAIS ===")
         print("1. Registar animal\n2. Listar animais")

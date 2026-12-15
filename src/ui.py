@@ -1,3 +1,4 @@
+"""Funções de apresentação de dados na consola."""
 def mostrar_tabela(animais: list[dict]) -> None:
     """Mostra os animais em formato de tabela."""
     if not animais:

@@ -1,6 +1,6 @@
 import json
 from pathlib import Path
-
+"""Leitura e escrita dos animais no ficheiro JSON."""
 FICHEIRO = Path("data/animais.json")
 
 
